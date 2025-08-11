@@ -20,5 +20,6 @@ void updateDirection_A();
 void updateDirection_B();
 void handleCHANGE_A();
 void handleCHANGE_B();
+void updateBeamCycle();
 
 #endif

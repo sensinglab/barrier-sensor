@@ -32,6 +32,8 @@ void loop() {
 
 void sensorTask(void *pvParameters) {
   while (true) {
+    updateBeamCycle(); // Cancel half-crossings
+
     if (update_A) updateDirection_A();
     if (update_B) updateDirection_B();
 
@@ -45,14 +47,6 @@ void sensorTask(void *pvParameters) {
         enterDeepSleep();
       }
     }
-
-    // if (uploadTriggered && countsUploaded && !digitalRead(wakeupPin) ) {
-    //   Serial.println("INSIDE -> upload triggered + counts uploaded + wakepin = LOW");
-    //   enterDeepSleep();
-    // } else if (uploadTriggered) {
-    //   Serial.println("INSIDE -> turn uploadTriggered = false;");
-    //   uploadTriggered = false;
-    // }
 
     if (uploadTriggered && countsUploaded) {
       //Serial.println("INSIDE -> upload triggered + counts uploaded");

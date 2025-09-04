@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "config.h"
+#include "display.h"
 
 uint64_t sensor_uuid;
 
@@ -77,6 +78,7 @@ void updateDirection_A() {
     Serial.println(" m/s");
     Serial.println("****************************************************");
   }
+  displayCounts(count_A, count_B);
 }
 
 void updateDirection_B() {
@@ -101,6 +103,7 @@ void updateDirection_B() {
     Serial.println(" m/s");
     Serial.println("****************************************************");
   }
+  displayCounts(count_A, count_B);
 }
 
 void updateBeamCycle() {

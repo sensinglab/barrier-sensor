@@ -1,8 +1,10 @@
+#include "HardwareSerial.h"
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include "config.h"
 #include "wifi_mqtt.h"
 #include "sensor.h"
+#include "display.h"
 
 IPAddress ip_address;
 const int mqtt_port = 1883;
@@ -18,6 +20,7 @@ void setup_wifi() {
     for (int i = 0; i < wifi_networks_count; i++) {
       Serial.print("Attempting to connect to SSID: ");
       Serial.println(wifi_ssids[i]);
+      displayWiFiAttempt(wifi_ssids[i]);
 
       WiFi.disconnect(true);  // Disconnect and wipe credentials
       delay(500);            // Short delay before reconnecting
@@ -33,13 +36,19 @@ void setup_wifi() {
       }
 
       if (WiFi.status() == WL_CONNECTED) {
-        Serial.println("\n✅ WiFi connected");
+        Serial.print("\n✅ WiFi connected - ");
+        Serial.println(wifi_ssids[i]);
         ip_address = WiFi.localIP();
         Serial.print("IP address: ");
         Serial.println(ip_address);
+
+        String ip = ip_address.toString();
+        displayWiFiOK(ip.c_str());
         return;
       } else {
-        Serial.println("\n❌ Failed to connect to this network. Trying next...");
+        Serial.print("\n❌ Failed to connect to ");
+        Serial.print(wifi_ssids[i]);
+        Serial.println(". Trying next...");
       }
     }
   }
@@ -93,6 +102,8 @@ void publishCountsWiFi() {
 
     countsUploaded = true;
 
+    displayMQTTSent(count_A, count_B);
+
     // Reset counters
     count_A = 0;
     count_B = 0;
@@ -100,10 +111,14 @@ void publishCountsWiFi() {
     speed_B = 0;
     avg_speed_A = 0;
     avg_speed_B = 0;
+    
   } else {
     Serial.println("❌ MQTT message failed to send.");
     Serial.print("MQTT client state: ");
     Serial.println(client.state());
+
+    const char* stateTxt = "MQTT error"; // or map to a short string if you prefer
+    displayMQTTFail(client.state(), stateTxt);
 
     // Interpret the client state code
     printMqttError(client.state());
@@ -140,6 +155,8 @@ void publishLocationWiFi() {
     Serial.print(topic);
     Serial.print(" → ");
     Serial.println(payload);
+
+    displayLocationSent(sensor_latitude, sensor_longitude);
   } else {
     Serial.println("❌ Failed to send location MQTT message.");
     Serial.print("MQTT client state: ");

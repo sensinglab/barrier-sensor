@@ -4,8 +4,8 @@
 // Use case dependent constants
 const bool serialConnected = true;
 const int detectorID = 3;
-const int interruptPin_A = 16;
-const int interruptPin_B = 4;
+const int interruptPin_A = 32;
+const int interruptPin_B = 33;
 const int wakeupPin = 2;
 const int beams_distance = 150;  // Variable in millimeters
 

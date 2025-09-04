@@ -4,6 +4,7 @@
 #include "wifi_mqtt.h"
 #include "lorawan.h"
 #include "power.h"
+#include "display.h"
 
 TaskHandle_t sensorTaskHandle = NULL;
 TaskHandle_t commsTaskHandle = NULL;
@@ -14,12 +15,14 @@ void commsTask(void *pvParameters);
 void setup() {
   if (serialConnected) Serial.begin(115200);
 
+  displayInit();
+
   detector_Config(detectorID);  // Configure detector dependent variables
   getDevEUI();                  // get sensor_uuid
 
   pinMode(interruptPin_A, pinModeSetting);
   pinMode(interruptPin_B, pinModeSetting);
-  pinMode(wakeupPin, INPUT_PULLDOWN);
+  pinMode(wakeupPin, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(interruptPin_A), handleCHANGE_A, CHANGE);
   attachInterrupt(digitalPinToInterrupt(interruptPin_B), handleCHANGE_B, CHANGE);
 
@@ -32,10 +35,12 @@ void loop() {
 
 void sensorTask(void *pvParameters) {
   while (true) {
+    updateBeamCycle(); // Cancel half-crossings
+
     if (update_A) updateDirection_A();
     if (update_B) updateDirection_B();
 
-    if (!digitalRead(wakeupPin) && !uploadTriggered) {
+    if (digitalRead(wakeupPin) && !uploadTriggered) {
       // Means that AIR detectors are turned off -> upload counts if bigger than 0
       if (count_A > 0 || count_B > 0) {
         //Serial.println("INSIDE -> count_A > 0 || count_B > 0");
@@ -45,14 +50,6 @@ void sensorTask(void *pvParameters) {
         enterDeepSleep();
       }
     }
-
-    // if (uploadTriggered && countsUploaded && !digitalRead(wakeupPin) ) {
-    //   Serial.println("INSIDE -> upload triggered + counts uploaded + wakepin = LOW");
-    //   enterDeepSleep();
-    // } else if (uploadTriggered) {
-    //   Serial.println("INSIDE -> turn uploadTriggered = false;");
-    //   uploadTriggered = false;
-    // }
 
     if (uploadTriggered && countsUploaded) {
       //Serial.println("INSIDE -> upload triggered + counts uploaded");

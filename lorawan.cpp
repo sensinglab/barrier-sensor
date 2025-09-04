@@ -2,6 +2,7 @@
 #include "LoRaWan_APP.h"
 #include "config.h"
 #include "sensor.h"
+#include "display.h"
 
 bool lorawanJoined = false;
 

@@ -20,12 +20,12 @@ The system is designed for **remote deployments** and supports **dual communicat
 
 * **Deep sleep mode** for power saving in battery-powered deployments
 
-* **Configurable via** ´config.h´ – Wi-Fi credentials, MQTT server, LoRaWAN keys, sensor name, location, beam distance, etc.
+* **Configurable via** `config.h` – Wi-Fi credentials, MQTT server, LoRaWAN keys, sensor name, location, beam distance, etc.
 
 * **Telegraf config provided** for seamless InfluxDB/Grafana integration
 
 ### 📂 Repository Contents
-* **Main firmware** (´Count_TWO_DETECTORS_Organized_WiFi_LoRaWAN_Multitask_Power.ino`)
+* **Main firmware** (`Main.ino`)
 
 * **Wi-Fi MQTT module** (`wifi_mqtt.cpp/.h`)
 
@@ -37,7 +37,9 @@ The system is designed for **remote deployments** and supports **dual communicat
 
 * **Power management** (`power.cpp/.h`)
 
-* **TTN Payload Formatter* (`payload_formatter_ttn.js`)
+* **Microcontroller Display** (`display.cpp/.h`)
+
+* **TTN Payload Formatter** (`payload_formatter_ttn.js`)
 
 * **Example Telegraf configuration** for data ingestion (`telegraf_config.conf`)
 

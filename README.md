@@ -20,7 +20,7 @@ The system is designed for **remote deployments** and supports **dual communicat
 
 * **Deep sleep mode** for power saving in battery-powered deployments
 
-* **Configurable via** ´config.h´ – Wi-Fi credentials, MQTT server, LoRaWAN keys, sensor name, location, beam distance, etc.
+* **Configurable via** `config.h` – Wi-Fi credentials, MQTT server, LoRaWAN keys, sensor name, location, beam distance, etc.
 
 * **Telegraf config provided** for seamless InfluxDB/Grafana integration
 

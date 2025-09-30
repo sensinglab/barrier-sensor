@@ -15,10 +15,7 @@ void commsTask(void *pvParameters);
 void setup() {
   if (serialConnected) Serial.begin(115200);
 
-  displayInit();
-
   detector_Config(detectorID);  // Configure detector dependent variables
-  getDevEUI();                  // get sensor_uuid
 
   pinMode(interruptPin_A, pinModeSetting);
   pinMode(interruptPin_B, pinModeSetting);
@@ -28,6 +25,9 @@ void setup() {
 
   xTaskCreatePinnedToCore(sensorTask, "Sensor Task", 4096, NULL, 1, &sensorTaskHandle, 0);
   xTaskCreatePinnedToCore(commsTask, "Comms Task", 4096, NULL, 1, &commsTaskHandle, 1);
+
+  displayInit();
+  getDevEUI();
 }
 
 void loop() {
@@ -35,18 +35,15 @@ void loop() {
 
 void sensorTask(void *pvParameters) {
   while (true) {
-    updateBeamCycle(); // Cancel half-crossings
 
-    if (update_A) updateDirection_A();
-    if (update_B) updateDirection_B();
+    updateBeamCycle();
+    sensorPoll();
 
     if (digitalRead(wakeupPin) && !uploadTriggered) {
-      // Means that AIR detectors are turned off -> upload counts if bigger than 0
+      // AIR detectors are turned off -> upload counts if bigger than 0
       if (count_A > 0 || count_B > 0) {
-        //Serial.println("INSIDE -> count_A > 0 || count_B > 0");
         uploadTriggered = true;
       } else {
-        //Serial.println("INSIDE -> sleep with count == 0");
         enterDeepSleep();
       }
     }
@@ -71,6 +68,7 @@ void commsTask(void *pvParameters) {
   } else {
     // LoRaWAN
     Serial.println("Wi-Fi not available - Using LoRaWAN");
+    displayLoRaWANAttempt();
     Mcu.begin(HELTEC_BOARD, SLOW_CLK_TPYE);
     // After joining with (passthroughMode == false -> default) the deviceState is changed to DEVICE_STATE_SEND (used to send the Location)
   }

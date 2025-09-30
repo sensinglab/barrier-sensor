@@ -1,3 +1,4 @@
+#include "esp32-hal.h"
 #include <Arduino.h>
 #include "LoRaWan_APP.h"
 #include "config.h"
@@ -171,11 +172,13 @@ void lorawanLoop() {
       {
         Serial.println("Inside DEVICE_STATE_JOIN");
         LoRaWAN.join();
+
         break;
       }
     case DEVICE_STATE_SEND:
       {
         Serial.println("Inside DEVICE_STATE_SEND");
+        displayLoRaWANJoined();
         // appPort = 1 -> Location and appPort = 2 -> Data
         if (appPort == 1) {
           Serial.println("Preparing Location Frame...");
@@ -186,9 +189,9 @@ void lorawanLoop() {
         }
         LoRaWAN.send();
         if (appPort == 2) {
-          countsUploaded = true; // only if counts uploaded and not location
+          countsUploaded = true;  // only if counts uploaded and not location
         }
-        
+
         deviceState = DEVICE_STATE_CYCLE;
         break;
       }

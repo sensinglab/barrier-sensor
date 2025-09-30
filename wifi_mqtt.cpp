@@ -13,7 +13,7 @@ WiFiClient espClient;
 PubSubClient client(espClient);
 
 void setup_wifi() {
-  
+
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("\n📡 No Wi-Fi connection — starting connection attempts...");
 
@@ -23,14 +23,14 @@ void setup_wifi() {
       displayWiFiAttempt(wifi_ssids[i]);
 
       WiFi.disconnect(true);  // Disconnect and wipe credentials
-      delay(500);            // Short delay before reconnecting
+      delay(500);             // Short delay before reconnecting
 
       WiFi.begin(wifi_ssids[i], wifi_passwords[i]);
 
       unsigned long startAttemptTime = millis();
 
-      // Wait up to 7 seconds for connection
-      while (WiFi.status() != WL_CONNECTED && millis() - startAttemptTime < 7000) {
+      // Wait up to 5 seconds for connection
+      while (WiFi.status() != WL_CONNECTED && millis() - startAttemptTime < 5000) {
         delay(500);
         Serial.print(".");
       }
@@ -42,8 +42,7 @@ void setup_wifi() {
         Serial.print("IP address: ");
         Serial.println(ip_address);
 
-        String ip = ip_address.toString();
-        displayWiFiOK(ip.c_str());
+        displayWiFiOK();
         return;
       } else {
         Serial.print("\n❌ Failed to connect to ");
@@ -107,17 +106,13 @@ void publishCountsWiFi() {
     // Reset counters
     count_A = 0;
     count_B = 0;
-    speed_A = 0;
-    speed_B = 0;
-    avg_speed_A = 0;
-    avg_speed_B = 0;
-    
+
   } else {
     Serial.println("❌ MQTT message failed to send.");
     Serial.print("MQTT client state: ");
     Serial.println(client.state());
 
-    const char* stateTxt = "MQTT error"; // or map to a short string if you prefer
+    const char* stateTxt = "MQTT error";  // or map to a short string if you prefer
     displayMQTTFail(client.state(), stateTxt);
 
     // Interpret the client state code

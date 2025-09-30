@@ -10,8 +10,8 @@ const int wakeupPin = 2;
 const int beams_distance = 150;  // Variable in millimeters
 
 // Replace with your network credentials
-const char* wifi_ssids[] = { "Management_Network", "ThomsonE4C3FA" };
-const char* wifi_passwords[] = { "kalikali", "EMMA9667DIPI" };
+const char* wifi_ssids[] = { "Management_Network" };
+const char* wifi_passwords[] = { "kalikali" };
 const int wifi_networks_count = sizeof(wifi_ssids) / sizeof(wifi_ssids[0]);  // DON'T CHANGE IT
 
 // Cloud server's public IP or domain

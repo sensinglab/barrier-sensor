@@ -67,8 +67,12 @@ void getDevEUI() {
 }
 
 static inline void resetPassageTimes() {
-  a_on_us = a_off_us = b_on_us = b_off_us = 0;
-  a_blocked = b_blocked = false;
+  a_on_us = 0;
+  a_off_us = 0;
+  b_on_us = 0;
+  b_off_us = 0;
+  a_blocked = false;
+  b_blocked = false;
 }
 
 static inline bool tau_ok(unsigned long tau) {
@@ -200,8 +204,12 @@ void sensorPoll() {
 }
 
 static inline void resetSecondaryTimes() {
-  a2_on_us = a2_off_us = b2_on_us = b2_off_us = 0;
-  a2_blocked = b2_blocked = false;
+  a2_on_us = 0;
+  a2_off_us = 0;
+  b2_on_us = 0;
+  b2_off_us = 0;
+  a2_blocked = false;
+  b2_blocked = false;
 }
 
 static inline void promoteSecondaryToPrimary() {
@@ -210,7 +218,8 @@ static inline void promoteSecondaryToPrimary() {
     a_on_us = a2_on_us;
     a_off_us = a2_off_us;
     a_blocked = a2_blocked;
-    a2_on_us = a2_off_us = 0;
+    a2_on_us = 0;
+    a2_off_us = 0;
     a2_blocked = false;
   }
   // Promote B if secondary exists
@@ -218,7 +227,8 @@ static inline void promoteSecondaryToPrimary() {
     b_on_us = b2_on_us;
     b_off_us = b2_off_us;
     b_blocked = b2_blocked;
-    b2_on_us = b2_off_us = 0;
+    b2_on_us = 0;
+    b2_off_us = 0;
     b2_blocked = false;
   }
 
@@ -229,7 +239,7 @@ static inline void promoteSecondaryToPrimary() {
     phase = B_PRIMED;
     cycleStartMs = millis();
   } else {
-    phase = (a_on_us && b_on_us) ? IDLE : IDLE;
+    phase = IDLE;
   }
 }
 

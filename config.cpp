@@ -12,7 +12,7 @@ const int beams_distance = 150;  // Variable in millimeters
 // Replace with your network credentials
 const char* wifi_ssids[] = { "Management_Network" };
 const char* wifi_passwords[] = { "kalikali" };
-const int wifi_networks_count = sizeof(wifi_ssids) / sizeof(wifi_ssids[0]);  // DON'T CHANGE IT
+const int wifi_networks_count = sizeof(wifi_ssids) / sizeof(wifi_ssids[0]);
 
 // Cloud server's public IP or domain
 const char* mqtt_server = "95.111.244.162";

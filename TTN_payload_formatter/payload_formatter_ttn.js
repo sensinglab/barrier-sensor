@@ -3,6 +3,7 @@ function decodeUplink(input) {
   const bytes = input.bytes;
   let sensorName = '';
   let bucketName = '';
+  let sensorUUID = '';
 
   if (port === 1) {
     if (bytes.length < 8) return { errors: ["Payload too short for location"] };
@@ -62,6 +63,8 @@ function decodeUplink(input) {
 function bytesToFloat(bytes) {
   const buffer = new ArrayBuffer(4);
   const view = new DataView(buffer);
-  bytes.forEach((b, i) => view.setUint8(i, b));
+  for (let i = 0; i < bytes.length; i++) {
+    view.setUint8(i, bytes[i]);
+  }
   return view.getFloat32(0, true);
 }

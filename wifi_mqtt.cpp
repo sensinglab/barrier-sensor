@@ -94,7 +94,7 @@ void publishCountsWiFi() {
   payload += "}";
 
   if (client.publish(topic.c_str(), payload.c_str())) {
-    Serial.print("✅ MQTT message sent: ");
+    Serial.print("🔢 MQTT message sent: ");
     Serial.print(topic);
     Serial.print(" → ");
     Serial.println(payload);

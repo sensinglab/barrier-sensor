@@ -1,3 +1,4 @@
+#include "esp32-hal.h"
 #include <Arduino.h>
 #include "LoRaWan_APP.h"
 #include "config.h"
@@ -105,7 +106,7 @@ void prepareDataFrameLoRaWAN(uint8_t port) {
   appData[3 + sensorNameLen + bucketLen] = ':';  // second delimiter
   memcpy(&appData[4 + sensorNameLen + bucketLen], uuidString, uuidLen);
 
-  Serial.print("Sending DATA via LoRaWAN -> Count A: ");
+  Serial.print("🔢 Sending DATA via LoRaWAN -> Count A: ");
   Serial.print(count_A);
   Serial.print(" | Count B: ");
   Serial.print(count_B);
@@ -146,7 +147,7 @@ void prepareLocationFrameLoRaWAN(uint8_t port) {
   // Write influxdb_bucket after sensor_name
   memcpy(&appData[10 + sensorNameLen + bucketLen], uuidString, uuidLen);
 
-  Serial.print("Sending LOCATION via LoRaWAN -> Latitude: ");
+  Serial.print("📍 Sending LOCATION via LoRaWAN -> Latitude: ");
   Serial.print(sensor_latitude);
   Serial.print(" | Longitude: ");
   Serial.print(sensor_longitude);
@@ -158,7 +159,7 @@ void lorawanLoop() {
   switch (deviceState) {
     case DEVICE_STATE_INIT:
       {
-        Serial.println("Inside DEVICE_STATE_INIT");
+        //Serial.println("Inside DEVICE_STATE_INIT");
 #if (LORAWAN_DEVEUI_AUTO)
         LoRaWAN.generateDeveuiByChipID();
 #endif
@@ -169,32 +170,34 @@ void lorawanLoop() {
       }
     case DEVICE_STATE_JOIN:
       {
-        Serial.println("Inside DEVICE_STATE_JOIN");
+        //Serial.println("Inside DEVICE_STATE_JOIN");
         LoRaWAN.join();
+
         break;
       }
     case DEVICE_STATE_SEND:
       {
-        Serial.println("Inside DEVICE_STATE_SEND");
+        //Serial.println("Inside DEVICE_STATE_SEND");
+        displayLoRaWANJoined();
         // appPort = 1 -> Location and appPort = 2 -> Data
         if (appPort == 1) {
-          Serial.println("Preparing Location Frame...");
+          //Serial.println("Preparing Location Frame...");
           prepareLocationFrameLoRaWAN(appPort);
         } else if (appPort == 2) {
-          Serial.println("Preparing Data Frame...");
+          //Serial.println("Preparing Data Frame...");
           prepareDataFrameLoRaWAN(appPort);
         }
         LoRaWAN.send();
         if (appPort == 2) {
-          countsUploaded = true; // only if counts uploaded and not location
+          countsUploaded = true;  // only if counts uploaded and not location
         }
-        
+
         deviceState = DEVICE_STATE_CYCLE;
         break;
       }
     case DEVICE_STATE_CYCLE:
       {
-        Serial.println("Inside DEVICE_STATE_CYCLE");
+        //Serial.println("Inside DEVICE_STATE_CYCLE");
         // Schedule next packet transmission
         txDutyCycleTime = appTxDutyCycle + randr(-APP_TX_DUTYCYCLE_RND, APP_TX_DUTYCYCLE_RND);
         LoRaWAN.cycle(txDutyCycleTime);
@@ -208,7 +211,7 @@ void lorawanLoop() {
       }
     default:
       {
-        Serial.println("Inside DEFAULT");
+        //Serial.println("Inside DEFAULT");
         deviceState = DEVICE_STATE_INIT;
         break;
       }

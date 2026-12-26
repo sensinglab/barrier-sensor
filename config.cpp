@@ -15,7 +15,7 @@ const char* wifi_passwords[] = { "" };
 const int wifi_networks_count = sizeof(wifi_ssids) / sizeof(wifi_ssids[0]);
 
 // Cloud server's public IP or domain
-const char* mqtt_server = "";
+const char* mqtt_server = "0.0.0.0";
 
 // MQTT credentials (as configured in Mosquitto)
 const char* mqtt_user = "";
